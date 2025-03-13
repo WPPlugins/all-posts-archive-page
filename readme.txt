@@ -1,51 +1,58 @@
-=== Binge Reading Archive Page Template ===
+=== Binge Reading Archive Page ===
 Contributors: Eric1985
-Tags: page template, archive page, archive, genesis
+Tags: archive, posts listing, binge reading, all themes
 Donate link: http://narrowbridgemedia.com/
-Requires at least: 3.0
-Tested up to: 4.6.1
-Stable tag: 0.3
+Requires at least: 5.0
+Tested up to: 6.2
+Stable tag: 0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-A plugin to create an "all posts since this site started by month" page. Built for sites using the Genesis Framework.
+A plugin to create an "all posts since this site started by month" listing. Works on all themes with a shortcode.
 
 == Description ==
-This plugin creates a new WordPress page template called "Binge Reading Archive by Month." Using this page template will create a listing of all posts by month since the site's creation in chronological order. It is useful for new readers who want to catch up on the entire history of the blog. Like Netflix binge watching or podcast binge listening, but for your blog!
-
-See an example here: [Example of All Posts Page Template at Narrow Bridge Media](https://narrowbridgemedia.com/all-posts-archive/ "Example of All Posts Page Template")
+This plugin displays all posts by month in a chronological format for easy binge reading. You can simply add the shortcode `[binge_archive]` anywhere on your site to create a month-by-month archive of every post. It's a great way for new readers to dive into your entire blog history!
 
 == Installation ==
-From the WordPress plugin repository:
-1. Search for the plugin by name
-1. Click install, then activate
+From the WordPress Plugin Repository:
+1. Search for "Binge Reading Archive Page"
+2. Click "Install," then "Activate"
 
 Manually Using The WordPress Dashboard:
-1. Download all-posts-archive-page.zip to your computer
-1. Navigate to the 'Add New' Plugin Dashboard
-1.Choose the upload option, and upload all-posts-archive-page.zip
-1. Activate the plugin on the WordPress Plugin Dashboard
+1. Download `all-posts-archive-page.zip` to your computer
+2. Navigate to the 'Add New' Plugin screen
+3. Choose the upload option, and select `all-posts-archive-page.zip`
+4. Activate the plugin on the WordPress "Plugins" screen
 
 Using FTP:
-1. Download all-posts-archive-page.zip to your computer
-1. Extract all-posts-archive-page.zip to your computer
-1. Upload the all-posts-archive-page directory to your wp-content/plugins directory
-1. Activate the plugin on the WordPress Plugins dashboard
+1. Download `all-posts-archive-page.zip` to your computer
+2. Extract `all-posts-archive-page.zip` to your computer
+3. Upload the `all-posts-archive-page` directory to your `wp-content/plugins` directory
+4. Activate the plugin on the WordPress "Plugins" screen
 
 == Frequently Asked Questions ==
-This plugin does not create any new menus or options on the dashboard. It only creates the dropdown to activate the page template, visible on the page editor screen.
+= How do I display the archive? =
+Just insert `[binge_archive]` into any page or post using the block editor or classic editor. That’s it! The plugin automatically creates a listing of all posts by month.
+
+= Does the plugin add any options in the dashboard? =
+Yes, there is a small settings page under "Settings" → "Binge Reading Archive" with basic information. However, no complicated configurations are required.
 
 == Screenshots ==
-1. Activate Page Template
-2. Live Example
+1. Shortcode in the block editor.
+2. Example front-end output using your theme's default styling.
 
 == Changelog ==
+= 0.4 =
+* Rebuilt to use a shortcode instead of a theme-specific page template
+* Removed Genesis framework requirements
+* Verified compatibility with WordPress 6.2
+* Ensures headings, lists, and text follow your active theme’s styling
 
 = 0.3 =
 * 10/23/2016
 * Remove extra blank lines from code
 * Add WordPress administration menu
-* Remove unneeded breaks “\“ from readme.txt
+* Remove unneeded breaks “\” from readme.txt
 * Remove unused development file ‘binge-reading-category.html’ from stable plugin version files.
 
 = 0.2 =
@@ -58,4 +65,5 @@ This plugin does not create any new menus or options on the dashboard. It only c
 * Initial version
 
 == Upgrade Notice ==
-Only one current version - no need to upgrade!
+= 0.4 =
+If you previously used the Genesis-based page template, note that the plugin now uses the shortcode `[binge_archive]`. Replace references to the old page template with the new shortcode on any page or post.
