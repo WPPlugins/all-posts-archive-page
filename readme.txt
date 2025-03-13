@@ -4,7 +4,7 @@ Tags: archive, posts listing, binge reading, all themes
 Donate link: https://eric.money/
 Requires at least: 5.0
 Tested up to: 6.7.2
-Stable tag: 0.41
+Stable tag: 0.42
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,6 +12,7 @@ A plugin to create an "all posts since this site started by month" listing. Work
 
 == Description ==
 This plugin displays all posts by month in a chronological format for easy binge reading. You can simply add the shortcode `[binge_archive]` anywhere on your site to create a month-by-month archive of every post. It's a great way for new readers to dive into your entire blog history!
+View an example here on my website <a href="https://ericrosenberg.com/every-post/">Every Post Example Page<a>.
 
 == Installation ==
 From the WordPress Plugin Repository:
@@ -42,6 +43,9 @@ Yes, there is a small settings page under "Settings" → "Binge Reading Archive"
 2. Example front-end output using your theme's default styling.
 
 == Changelog ==
+= 0.42 =
+* Update Readme and WordPress page images
+
 = 0.41 =
 * Verified compatibility with WordPress 6.7.2
 

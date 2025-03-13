@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: Binge Reading Archive Page
- * Plugin URI:  https://ericrosenberg.com/
+ * Plugin URI:  https://ericrosenberg.com/binge-reading-archive-page-template-for-wordpress/
  * Description: A plugin to display all posts month-by-month for binge reading. Uses your theme's styling by default.
- * Version:     0.4
+ * Version:     0.42
  * Author:      Eric Rosenberg
  * Author URI:  https://ericrosenberg.com
  * Text Domain: all-posts-archive-page
