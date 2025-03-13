@@ -1,10 +1,10 @@
 === Binge Reading Archive Page ===
 Contributors: Eric1985
 Tags: archive, posts listing, binge reading, all themes
-Donate link: https://eric.money/
+Donate link: http://narrowbridgemedia.com/
 Requires at least: 5.0
 Tested up to: 6.7.2
-Stable tag: 0.42
+Stable tag: 0.50
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,15 @@ A plugin to create an "all posts since this site started by month" listing. Work
 
 == Description ==
 This plugin displays all posts by month in a chronological format for easy binge reading. You can simply add the shortcode `[binge_archive]` anywhere on your site to create a month-by-month archive of every post. It's a great way for new readers to dive into your entire blog history!
-View an example here on my website <a href="https://ericrosenberg.com/every-post/">Every Post Example Page<a>.
+
+**New in 0.50:**
+- Option to display a heading for each **year** (H1–H6)
+- Option to display a heading for each **month** (H1–H6), along with format settings for months (MM or MMM) and years (YY or YYYY)
+- A dedicated database table now stores plugin settings
+- Choose to remove or retain the plugin’s settings when you uninstall
+
+For more details, visit the official plugin page here:
+[https://ericrosenberg.com/binge-reading-archive-page-template-for-wordpress/](https://ericrosenberg.com/binge-reading-archive-page-template-for-wordpress/)
 
 == Installation ==
 From the WordPress Plugin Repository:
@@ -21,7 +29,7 @@ From the WordPress Plugin Repository:
 
 Manually Using The WordPress Dashboard:
 1. Download `all-posts-archive-page.zip` to your computer
-2. Navigate to the 'Add New' Plugin screen
+2. Navigate to the 'Add New' Plugin screen in WordPress
 3. Choose the upload option, and select `all-posts-archive-page.zip`
 4. Activate the plugin on the WordPress "Plugins" screen
 
@@ -35,19 +43,25 @@ Using FTP:
 = How do I display the archive? =
 Just insert `[binge_archive]` into any page or post using the block editor or classic editor. That’s it! The plugin automatically creates a listing of all posts by month.
 
-= Does the plugin add any options in the dashboard? =
-Yes, there is a small settings page under "Settings" → "Binge Reading Archive" with basic information. However, no complicated configurations are required.
+= Does the plugin add any settings to the dashboard now? =
+Yes, there is a settings page under "Settings" → "Binge Reading Archive" where you can:
+- Toggle year headings on/off and choose the heading size (H1–H6)
+- Toggle month headings on/off and choose the heading size (H1–H6)
+- Pick how months and years are formatted (e.g., `Jan 2023` or `01 23`)
+- Decide whether to remove the plugin’s database table when uninstalling
 
 == Screenshots ==
 1. Shortcode in the block editor.
 2. Example front-end output using your theme's default styling.
 
 == Changelog ==
-= 0.42 =
-* Update Readme and WordPress page images
-
-= 0.41 =
-* Verified compatibility with WordPress 6.7.2
+= 0.50 =
+* Added optional year headings (with selectable H1–H6 size)
+* Added optional month headings (with selectable H1–H6 size)
+* Added date formatting options for months (MM or MMM) and years (YY or YYYY)
+* Created a new database table for plugin settings
+* Option to remove or retain the plugin settings table on uninstall
+* Ensured compatibility with WordPress 6.2
 
 = 0.4 =
 * Rebuilt to use a shortcode instead of a theme-specific page template
@@ -60,7 +74,7 @@ Yes, there is a small settings page under "Settings" → "Binge Reading Archive"
 * Remove extra blank lines from code
 * Add WordPress administration menu
 * Remove unneeded breaks “\” from readme.txt
-* Remove unused development file ‘binge-reading-category.html’ from stable plugin version files.
+* Remove unused development file ‘binge-reading-category.html’
 
 = 0.2 =
 * 10/21/2016
@@ -72,5 +86,5 @@ Yes, there is a small settings page under "Settings" → "Binge Reading Archive"
 * Initial version
 
 == Upgrade Notice ==
-= 0.4 =
-If you previously used the Genesis-based page template, note that the plugin now uses the shortcode `[binge_archive]`. Replace references to the old page template with the new shortcode on any page or post.
+= 0.50 =
+Significant improvements have been introduced, including year/month heading controls and formatting options. Please visit the new settings page under "Settings" → "Binge Reading Archive" to configure or update your preferences. You can also choose whether to remove plugin data from your database upon uninstall.
