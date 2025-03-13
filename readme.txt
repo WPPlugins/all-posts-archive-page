@@ -1,10 +1,10 @@
 === Binge Reading Archive Page ===
 Contributors: Eric1985
 Tags: archive, posts listing, binge reading, all themes
-Donate link: http://narrowbridgemedia.com/
+Donate link: https://eric.money/
 Requires at least: 5.0
-Tested up to: 6.2
-Stable tag: 0.4
+Tested up to: 6.7.2
+Stable tag: 0.41
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,9 @@ Yes, there is a small settings page under "Settings" → "Binge Reading Archive"
 2. Example front-end output using your theme's default styling.
 
 == Changelog ==
+= 0.41 =
+* Verified compatibility with WordPress 6.7.2
+
 = 0.4 =
 * Rebuilt to use a shortcode instead of a theme-specific page template
 * Removed Genesis framework requirements
