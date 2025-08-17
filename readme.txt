@@ -3,8 +3,8 @@ Contributors: Eric1985
 Tags: archive, posts listing, binge reading, all themes
 Donate link: http://narrowbridgemedia.com/
 Requires at least: 5.0
-Tested up to: 6.7.2
-Stable tag: 0.50
+Tested up to: 6.8.2
+Stable tag: 0.55
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,12 +12,6 @@ A plugin to create an "all posts since this site started by month" listing. Work
 
 == Description ==
 This plugin displays all posts by month in a chronological format for easy binge reading. You can simply add the shortcode `[binge_archive]` anywhere on your site to create a month-by-month archive of every post. It's a great way for new readers to dive into your entire blog history!
-
-**New in 0.50:**
-- Option to display a heading for each **year** (H1–H6)
-- Option to display a heading for each **month** (H1–H6), along with format settings for months (MM or MMM) and years (YY or YYYY)
-- A dedicated database table now stores plugin settings
-- Choose to remove or retain the plugin’s settings when you uninstall
 
 For more details, visit the official plugin page here:
 [https://ericrosenberg.com/binge-reading-archive-page-template-for-wordpress/](https://ericrosenberg.com/binge-reading-archive-page-template-for-wordpress/)
@@ -54,7 +48,15 @@ Yes, there is a settings page under "Settings" → "Binge Reading Archive" where
 1. Shortcode in the block editor.
 2. Example front-end output using your theme's default styling.
 
+== Upgrade Notice ==
+= 0.50 =
+Significant improvements have been introduced, including year/month heading controls and formatting options. Please visit the new settings page under "Settings" → "Binge Reading Archive" to configure or update your preferences. You can also choose whether to remove plugin data from your database upon uninstall.
+
 == Changelog ==
+= 0.55 =
+* Added option to filter by category using a shortcode or plugin settings
+* Added month text formatting options for M and MMMM
+
 = 0.50 =
 * Added optional year headings (with selectable H1–H6 size)
 * Added optional month headings (with selectable H1–H6 size)
@@ -84,7 +86,3 @@ Yes, there is a settings page under "Settings" → "Binge Reading Archive" where
 = 0.1 =
 * 10/17/2016
 * Initial version
-
-== Upgrade Notice ==
-= 0.50 =
-Significant improvements have been introduced, including year/month heading controls and formatting options. Please visit the new settings page under "Settings" → "Binge Reading Archive" to configure or update your preferences. You can also choose whether to remove plugin data from your database upon uninstall.
