@@ -3,7 +3,7 @@
  * Plugin Name: Binge Reading Archive Page
  * Plugin URI:  https://ericrosenberg.com/binge-reading-archive-page-template-for-wordpress/
  * Description: Display all posts month-by-month for binge reading. Uses your theme's styling by default. Supports optional category filtering and flexible month formats.
- * Version:     0.55
+ * Version:     0.56
  * Author:      Eric Rosenberg
  * Author URI:  https://ericrosenberg.com
  * Text Domain: all-posts-archive-page
@@ -60,6 +60,8 @@ function brap_activate() {
 		'remove_db_table_on_uninstall' => 'no',
 		// Default category slug; empty means "all categories".
 		'category_filter'              => '',
+		// Show/hide post dates in list.
+		'show_post_date'               => 'on',
 	);
 
 	foreach ( $default_settings as $name => $value ) {
@@ -254,6 +256,7 @@ function brap_display_posts_by_month( $atts = array() ) {
 	$month_header_level = brap_get_setting( 'month_header_level' );
 	$month_format       = brap_get_setting( 'month_format' ); // 'MM', 'MMM', 'M', 'MMMM'.
 	$year_format        = brap_get_setting( 'year_format' );  // 'YY' or 'YYYY'.
+	$show_post_date     = brap_get_setting( 'show_post_date' );
 
 	// Fallback defaults.
 	$add_year_header    = $add_year_header ? $add_year_header : 'off';
@@ -262,6 +265,7 @@ function brap_display_posts_by_month( $atts = array() ) {
 	$month_header_level = $month_header_level ? $month_header_level : 'h3';
 	$month_format       = $month_format ? $month_format : 'MMM';
 	$year_format        = $year_format ? $year_format : 'YYYY';
+	$show_post_date     = $show_post_date ? $show_post_date : 'on';
 
 	// Validate select fields against allowed lists.
 	$allowed_heading_levels = array( 'h1','h2','h3','h4','h5','h6' );
@@ -352,12 +356,20 @@ function brap_display_posts_by_month( $atts = array() ) {
 			}
 
 			// List each post with date and title.
-			printf(
-				'<li><a href="%1$s"><span class="archive_post_date">%2$s - </span>%3$s</a></li>',
-				esc_url( get_the_permalink() ),
-				esc_html( get_the_date( 'F j, Y' ) ),
-				esc_html( get_the_title() )
-			);
+			if ( 'on' === $show_post_date ) {
+				printf(
+					'<li><a href="%1$s"><span class="archive_post_date">%2$s - </span>%3$s</a></li>',
+					esc_url( get_the_permalink() ),
+					esc_html( get_the_date( 'F j, Y' ) ),
+					esc_html( get_the_title() )
+				);
+			} else {
+				printf(
+					'<li><a href="%1$s">%2$s</a></li>',
+					esc_url( get_the_permalink() ),
+					esc_html( get_the_title() )
+				);
+			}
 		}
 
 		// Close final UL and section after the loop ends.
@@ -413,6 +425,7 @@ function brap_admin_page() {
 	) {
 		$add_year_header     = isset( $_POST['add_year_header'] ) ? 'on' : 'off';
 		$add_month_header    = isset( $_POST['add_month_header'] ) ? 'on' : 'off';
+		$show_post_date      = isset( $_POST['show_post_date'] ) ? 'on' : 'off';
 		$remove_on_uninstall = isset( $_POST['remove_db_table_on_uninstall'] ) ? 'yes' : 'no';
 
 		$year_header_level = isset( $_POST['year_header_level'] ) ? sanitize_text_field( wp_unslash( $_POST['year_header_level'] ) ) : 'h2';
@@ -457,6 +470,7 @@ function brap_admin_page() {
 		brap_update_setting( 'month_header_level', $month_header_level );
 		brap_update_setting( 'month_format', $month_format );
 		brap_update_setting( 'year_format', $year_format );
+		brap_update_setting( 'show_post_date', $show_post_date );
 		brap_update_setting( 'remove_db_table_on_uninstall', $remove_on_uninstall );
 		brap_update_setting( 'category_filter', $category_filter_slug );
 
@@ -470,6 +484,7 @@ function brap_admin_page() {
 	$month_header_level    = brap_get_setting( 'month_header_level' );
 	$month_format          = brap_get_setting( 'month_format' );
 	$year_format           = brap_get_setting( 'year_format' );
+	$show_post_date        = brap_get_setting( 'show_post_date' );
 	$remove_data           = brap_get_setting( 'remove_db_table_on_uninstall' );
 	$category_filter_value = brap_get_setting( 'category_filter' );
 
@@ -569,6 +584,15 @@ function brap_admin_page() {
 					<option value="YYYY" <?php selected( $year_format, 'YYYY' ); ?>><?php esc_html_e( 'YYYY (e.g. 2023)', 'all-posts-archive-page' ); ?></option>
 				</select>
 			</p>
+
+			<hr />
+
+			<h2><?php esc_html_e( 'Post Date Display', 'all-posts-archive-page' ); ?></h2>
+			<label for="show_post_date">
+				<input type="checkbox" name="show_post_date" id="show_post_date" <?php checked( $show_post_date, 'on' ); ?> />
+				<?php esc_html_e( 'Show post dates in the list?', 'all-posts-archive-page' ); ?>
+			</label>
+			<p class="description"><?php esc_html_e( 'If checked, each post will display its publication date before the title (e.g., "January 15, 2023 - Post Title").', 'all-posts-archive-page' ); ?></p>
 
 			<hr />
 
