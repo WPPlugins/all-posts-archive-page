@@ -5,7 +5,7 @@ Donate link: http://narrowbridgemedia.com/
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 0.60
+Stable tag: 0.61
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,10 @@ Yes, there is a settings page under "Settings" → "Binge Reading Archive" where
 Significant improvements have been introduced, including year/month heading controls and formatting options. Please visit the new settings page under "Settings" → "Binge Reading Archive" to configure or update your preferences. You can also choose whether to remove plugin data from your database upon uninstall.
 
 == Changelog ==
+= 0.61 =
+* Added Settings link to plugin list page for easier access to configuration
+* Updated plugin icon/logo with new branding
+
 = 0.60 =
 * Added performance caching system with configurable duration for faster page loads
 * Cache automatically clears when posts are published, updated, or deleted
