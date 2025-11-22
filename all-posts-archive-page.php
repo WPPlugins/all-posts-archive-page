@@ -3,7 +3,10 @@
  * Plugin Name: Binge Reading Archive Page
  * Plugin URI:  https://ericrosenberg.com/binge-reading-archive-page-template-for-wordpress/
  * Description: Display all posts month-by-month for binge reading. Uses your theme's styling by default. Supports optional category filtering and flexible month formats.
- * Version:     0.56
+ * Version:     0.60
+ * Requires at least: 5.0
+ * Requires PHP: 7.0
+ * Tested up to: 6.8
  * Author:      Eric Rosenberg
  * Author URI:  https://ericrosenberg.com
  * Text Domain: all-posts-archive-page
@@ -62,6 +65,10 @@ function brap_activate() {
 		'category_filter'              => '',
 		// Show/hide post dates in list.
 		'show_post_date'               => 'on',
+		// Enable transient caching for performance.
+		'enable_cache'                 => 'on',
+		// Cache duration in seconds (default 12 hours).
+		'cache_duration'               => '43200',
 	);
 
 	foreach ( $default_settings as $name => $value ) {
@@ -232,6 +239,28 @@ function brap_get_date_tokens( $month_format, $year_format ) {
 }
 
 /**
+ * Clear the archive cache.
+ *
+ * @return void
+ */
+function brap_clear_cache() {
+	global $wpdb;
+	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_brap_archive_%' OR option_name LIKE '_transient_timeout_brap_archive_%'" );
+}
+
+/**
+ * Clear cache when a post is published, updated, or deleted.
+ *
+ * @return void
+ */
+function brap_clear_cache_on_post_change() {
+	brap_clear_cache();
+}
+add_action( 'save_post', 'brap_clear_cache_on_post_change' );
+add_action( 'delete_post', 'brap_clear_cache_on_post_change' );
+add_action( 'wp_trash_post', 'brap_clear_cache_on_post_change' );
+
+/**
  * Generates the month-by-month post listing using stored settings and optional category filter.
  *
  * Shortcode: [binge_archive category="news"]
@@ -248,6 +277,30 @@ function brap_display_posts_by_month( $atts = array() ) {
 		$atts,
 		'binge_archive'
 	);
+
+	// Determine effective category filter (slug) with validation first for cache key.
+	$requested_slug = '';
+	if ( isset( $atts['category'] ) ) {
+		$requested_slug = is_string( $atts['category'] ) ? $atts['category'] : '';
+	}
+	$category_slug = brap_get_effective_category_slug( $requested_slug );
+
+	// Check if caching is enabled.
+	$enable_cache   = brap_get_setting( 'enable_cache' );
+	$cache_duration = brap_get_setting( 'cache_duration' );
+	$enable_cache   = $enable_cache ? $enable_cache : 'on';
+	$cache_duration = $cache_duration ? absint( $cache_duration ) : 43200;
+
+	// Generate unique cache key based on settings and category.
+	$cache_key = 'brap_archive_' . md5( serialize( $atts ) . get_locale() );
+
+	// Try to get cached output if caching is enabled.
+	if ( 'on' === $enable_cache ) {
+		$cached_output = get_transient( $cache_key );
+		if ( false !== $cached_output ) {
+			return $cached_output;
+		}
+	}
 
 	// Fetch user settings from our table.
 	$add_year_header    = brap_get_setting( 'add_year_header' );
@@ -278,13 +331,6 @@ function brap_display_posts_by_month( $atts = array() ) {
 
 	// Convert to date() tokens used by WP's get_the_date().
 	$tokens = brap_get_date_tokens( $month_format, $year_format );
-
-	// Determine effective category filter (slug) with validation.
-	$requested_slug = '';
-	if ( isset( $atts['category'] ) ) {
-		$requested_slug = is_string( $atts['category'] ) ? $atts['category'] : '';
-	}
-	$category_slug = brap_get_effective_category_slug( $requested_slug );
 
 	// Build WP_Query args.
 	$query_args = array(
@@ -384,6 +430,11 @@ function brap_display_posts_by_month( $atts = array() ) {
 			: '<p>' . esc_html__( 'No posts found.', 'all-posts-archive-page' ) . '</p>';
 	}
 
+	// Store in cache if caching is enabled.
+	if ( 'on' === $enable_cache && '' !== $output ) {
+		set_transient( $cache_key, $output, $cache_duration );
+	}
+
 	return $output;
 }
 
@@ -426,6 +477,7 @@ function brap_admin_page() {
 		$add_year_header     = isset( $_POST['add_year_header'] ) ? 'on' : 'off';
 		$add_month_header    = isset( $_POST['add_month_header'] ) ? 'on' : 'off';
 		$show_post_date      = isset( $_POST['show_post_date'] ) ? 'on' : 'off';
+		$enable_cache        = isset( $_POST['enable_cache'] ) ? 'on' : 'off';
 		$remove_on_uninstall = isset( $_POST['remove_db_table_on_uninstall'] ) ? 'yes' : 'no';
 
 		$year_header_level = isset( $_POST['year_header_level'] ) ? sanitize_text_field( wp_unslash( $_POST['year_header_level'] ) ) : 'h2';
@@ -433,6 +485,14 @@ function brap_admin_page() {
 
 		$month_format = isset( $_POST['month_format'] ) ? sanitize_text_field( wp_unslash( $_POST['month_format'] ) ) : 'MMM';
 		$year_format  = isset( $_POST['year_format'] ) ? sanitize_text_field( wp_unslash( $_POST['year_format'] ) ) : 'YYYY';
+
+		$cache_duration = isset( $_POST['cache_duration'] ) ? absint( wp_unslash( $_POST['cache_duration'] ) ) : 43200;
+		if ( $cache_duration < 300 ) {
+			$cache_duration = 300; // Minimum 5 minutes.
+		}
+		if ( $cache_duration > 604800 ) {
+			$cache_duration = 604800; // Maximum 7 days.
+		}
 
 		$allowed_heading_levels = array( 'h1','h2','h3','h4','h5','h6' );
 		if ( ! in_array( $year_header_level, $allowed_heading_levels, true ) ) {
@@ -471,8 +531,13 @@ function brap_admin_page() {
 		brap_update_setting( 'month_format', $month_format );
 		brap_update_setting( 'year_format', $year_format );
 		brap_update_setting( 'show_post_date', $show_post_date );
+		brap_update_setting( 'enable_cache', $enable_cache );
+		brap_update_setting( 'cache_duration', (string) $cache_duration );
 		brap_update_setting( 'remove_db_table_on_uninstall', $remove_on_uninstall );
 		brap_update_setting( 'category_filter', $category_filter_slug );
+
+		// Clear cache when settings are saved.
+		brap_clear_cache();
 
 		echo '<div class="updated"><p>' . esc_html__( 'Settings saved.', 'all-posts-archive-page' ) . '</p></div>';
 	}
@@ -485,8 +550,14 @@ function brap_admin_page() {
 	$month_format          = brap_get_setting( 'month_format' );
 	$year_format           = brap_get_setting( 'year_format' );
 	$show_post_date        = brap_get_setting( 'show_post_date' );
+	$enable_cache          = brap_get_setting( 'enable_cache' );
+	$cache_duration        = brap_get_setting( 'cache_duration' );
 	$remove_data           = brap_get_setting( 'remove_db_table_on_uninstall' );
 	$category_filter_value = brap_get_setting( 'category_filter' );
+
+	// Set defaults if not set.
+	$enable_cache   = $enable_cache ? $enable_cache : 'on';
+	$cache_duration = $cache_duration ? absint( $cache_duration ) : 43200;
 
 	// Categories list for dropdown.
 	$categories = get_categories(
@@ -593,6 +664,29 @@ function brap_admin_page() {
 				<?php esc_html_e( 'Show post dates in the list?', 'all-posts-archive-page' ); ?>
 			</label>
 			<p class="description"><?php esc_html_e( 'If checked, each post will display its publication date before the title (e.g., "January 15, 2023 - Post Title").', 'all-posts-archive-page' ); ?></p>
+
+			<hr />
+
+			<h2><?php esc_html_e( 'Performance & Caching', 'all-posts-archive-page' ); ?></h2>
+			<label for="enable_cache">
+				<input type="checkbox" name="enable_cache" id="enable_cache" <?php checked( $enable_cache, 'on' ); ?> />
+				<?php esc_html_e( 'Enable output caching for faster page loads?', 'all-posts-archive-page' ); ?>
+			</label>
+			<p class="description"><?php esc_html_e( 'When enabled, the archive output is cached to improve performance. Cache is automatically cleared when posts are published, updated, or deleted.', 'all-posts-archive-page' ); ?></p>
+
+			<p>
+				<label for="cache_duration">
+					<?php esc_html_e( 'Cache Duration (seconds)', 'all-posts-archive-page' ); ?>
+				</label><br />
+				<input type="number" name="cache_duration" id="cache_duration" value="<?php echo esc_attr( $cache_duration ); ?>" min="300" max="604800" step="300" />
+				<br />
+				<span class="description">
+					<?php
+					/* translators: %s: number of hours */
+					echo esc_html( sprintf( __( 'Current setting: %s hours. Minimum: 5 minutes (300), Maximum: 7 days (604800).', 'all-posts-archive-page' ), number_format( $cache_duration / 3600, 1 ) ) );
+					?>
+				</span>
+			</p>
 
 			<hr />
 

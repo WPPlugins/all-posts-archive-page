@@ -3,8 +3,9 @@ Contributors: Eric1985
 Tags: archive, posts listing, binge reading, all themes
 Donate link: http://narrowbridgemedia.com/
 Requires at least: 5.0
-Tested up to: 6.8.2
-Stable tag: 0.55
+Tested up to: 6.8
+Requires PHP: 7.0
+Stable tag: 0.60
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,7 +43,11 @@ Yes, there is a settings page under "Settings" → "Binge Reading Archive" where
 - Toggle year headings on/off and choose the heading size (H1–H6)
 - Toggle month headings on/off and choose the heading size (H1–H6)
 - Pick how months and years are formatted (e.g., `Jan 2023` or `01 23`)
-- Decide whether to remove the plugin’s database table when uninstalling
+- Show or hide post dates in the listing
+- Enable performance caching for faster page loads
+- Configure cache duration
+- Filter posts by category
+- Decide whether to remove the plugin's database table when uninstalling
 
 == Screenshots ==
 1. Shortcode in the block editor.
@@ -53,6 +58,19 @@ Yes, there is a settings page under "Settings" → "Binge Reading Archive" where
 Significant improvements have been introduced, including year/month heading controls and formatting options. Please visit the new settings page under "Settings" → "Binge Reading Archive" to configure or update your preferences. You can also choose whether to remove plugin data from your database upon uninstall.
 
 == Changelog ==
+= 0.60 =
+* Added performance caching system with configurable duration for faster page loads
+* Cache automatically clears when posts are published, updated, or deleted
+* Added option to show or hide post dates in the archive list
+* Enhanced security with improved input validation and sanitization
+* Added WordPress version requirements (5.0+) and PHP version requirements (7.0+)
+* Optimized database queries for better performance
+* Improved compatibility with modern WordPress versions (tested up to 6.8)
+* Code quality improvements and WordPress coding standards compliance
+
+= 0.56 =
+* Added option to show or hide post dates in the archive list
+
 = 0.55 =
 * Added option to filter by category using a shortcode or plugin settings
 * Added month text formatting options for M and MMMM
